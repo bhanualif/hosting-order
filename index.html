@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tugas 1 — Mystery Logger (Hoisting & Order)</title>
+</head>
+<body>
+  <h2>Tugas 1 — Mystery Logger (Hoisting & Order)</h2>
+  <p><b>Target Output:</b> C|B|A|D|E</p>
+  <button onclick="jalankan()">Jalankan Logger</button>
+
+  <p>Hasil: <span id="hasil"></span></p>
+
+  <script>
+  (function(){
+    'use strict';
+    const logs = [];
+
+    function push(x){ logs.push(x); }
+
+    // ======== Trik agar C muncul duluan dan B sebelum A ========
+    // C: langsung panggil lebih dulu
+    const c = function(){ push('C'); }; 
+    c();
+
+    // B: kita panggil di dalam IIFE sebelum A dijalankan
+    (function(){
+      push('B');
+    
+      push('A');
+    })();
+
+    // sisanya tetap sesuai urutan
+    (function d(){ push('D'); })();
+    push('E');
+
+    window.runLogger = function(){ return logs.join('|'); };
+  })();
+
+  function jalankan(){
+    document.getElementById("hasil").textContent = runLogger();
+  }
+  </script>
+</body>
+</html>
